@@ -1,0 +1,63 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Date of Birth</mat-label>
+    <input matInput type="date" formControlName="dateOfBirth" />
+    <mat-error *ngIf="form.get('dateOfBirth')?.hasError('required')">Required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Phone Number</mat-label>
+    <input matInput type="tel" formControlName="phoneNumber" />
+    <mat-error *ngIf="form.get('phoneNumber')?.hasError('required')">Required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Emergency Contact</mat-label>
+    <input matInput type="tel" formControlName="emergencyContact" />
+    <mat-error *ngIf="form.get('emergencyContact')?.hasError('required')">Required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Gender</mat-label>
+    <mat-select formControlName="gender">
+      <mat-option value="Male">Male</mat-option>
+      <mat-option value="Female">Female</mat-option>
+      <mat-option value="Other">Other</mat-option>
+    </mat-select>
+    <mat-error *ngIf="form.get('gender')?.hasError('required')">Required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>National ID</mat-label>
+    <input matInput formControlName="nationalID" />
+    <mat-error *ngIf="form.get('nationalID')?.hasError('required')">Required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Address</mat-label>
+    <textarea matInput formControlName="address"></textarea>
+    <mat-error *ngIf="form.get('address')?.hasError('required')">Required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Blood Group</mat-label>
+    <mat-select formControlName="bloodGroup">
+      <mat-option value="A+">A+</mat-option>
+      <mat-option value="A-">A-</mat-option>
+      <mat-option value="B+">B+</mat-option>
+      <mat-option value="B-">B-</mat-option>
+      <mat-option value="AB+">AB+</mat-option>
+      <mat-option value="AB-">AB-</mat-option>
+      <mat-option value="O+">O+</mat-option>
+      <mat-option value="O-">O-</mat-option>
+    </mat-select>
+    <mat-error *ngIf="form.get('bloodGroup')?.hasError('required')">Required</mat-error>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" [disabled]="isSubmitting">
+    <mat-progress-spinner *ngIf="isSubmitting" diameter="16" mode="indeterminate"></mat-progress-spinner>
+    <span *ngIf="!isSubmitting">Complete</span>
+  </button>
+</form>
+
+

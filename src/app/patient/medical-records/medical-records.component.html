@@ -1,0 +1,26 @@
+<div class="medical-records-container">
+  <div class="medical-records-header">
+    <button mat-icon-button (click)="goBack()" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Medical Records</h1>
+  </div>
+
+  <div class="medical-records-content">
+    <div class="placeholder-content">
+      <mat-icon class="placeholder-icon">medical_services</mat-icon>
+      <h2>Medical Records</h2>
+      <p>Access your complete medical history, test results, and treatment records. This feature is coming soon!</p>
+      
+      <div class="placeholder-actions">
+        <button mat-raised-button 
+                color="primary" 
+                (click)="goToDashboard()"
+                class="dashboard-btn">
+          Back to Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

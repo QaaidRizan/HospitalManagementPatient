@@ -1,0 +1,93 @@
+<app-public-header [username]="username" [profileImageUrl]="profileImageUrl"></app-public-header>
+<div class="doctor-profile-container">
+  <!-- Loading state -->
+  <div class="loading-state" *ngIf="isLoading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading doctor details...</p>
+  </div>
+
+  <!-- Error state -->
+  <div class="error-state" *ngIf="error">
+    <mat-icon color="warn">error_outline</mat-icon>
+    <h3>{{ error }}</h3>
+    <button mat-raised-button color="primary" (click)="router.navigate(['/dashboard'])">
+      Back to Dashboard
+    </button>
+  </div>
+
+  <!-- Main profile layout (single display) -->
+  <div class="doctor-profile-content" *ngIf="!isLoading && !error && doctor">
+    <!-- Left column: photo and quick info -->
+    <div class="profile-sidebar">
+      <div class="doctor-image-container">
+        <img 
+          [src]="doctor.profilePicturePath ? environment.apiBaseUrl + '/' + doctor.profilePicturePath : 'assets/images/default-avatar.webp'" 
+          [alt]="doctor.firstName + ' ' + doctor.lastName"
+          class="doctor-image"
+          (error)="handleImageError($event)">
+      </div>
+
+      <h2 class="doctor-name">{{ doctor.title || 'Dr.' }} {{ doctor.firstName }} {{ doctor.lastName }}</h2>
+
+      <div class="doctor-info-item" *ngIf="doctor.specialization">
+        <mat-icon>local_hospital</mat-icon>
+        <span>{{ doctor.specialization }}</span>
+      </div>
+      <div class="doctor-info-item" *ngIf="doctor.department">
+        <mat-icon>apartment</mat-icon>
+        <span>{{ doctor.department }} Department</span>
+      </div>
+      <div class="doctor-info-item" *ngIf="doctor.licenseNumber">
+        <mat-icon>verified</mat-icon>
+        <span>License: {{ doctor.licenseNumber }}</span>
+      </div>
+
+      <div class="appointment-section">
+        <h3>Book an appointment</h3>
+        <button mat-raised-button color="primary" class="book-btn" (click)="bookAppointment()">
+          <mat-icon>event_available</mat-icon>
+          Book Now
+        </button>
+      </div>
+    </div>
+
+    <!-- Right column: details -->
+    <div class="profile-main">
+      <div class="tab-content">
+        <section class="profile-section">
+          <h2 class="section-title">{{ doctor.specialization || 'Doctor' }}</h2>
+          <p class="doctor-description">
+            {{ doctor.description || 'No detailed description available for this doctor.' }}
+          </p>
+        </section>
+
+        <section class="profile-section" *ngIf="doctor.qualifications && doctor.qualifications.length > 0">
+          <h2 class="section-title">Qualifications</h2>
+          <ul class="specialization-list">
+            <li *ngFor="let q of doctor.qualifications">{{ q.specializationName }}</li>
+          </ul>
+        </section>
+
+        <section class="profile-section">
+          <h2 class="section-title contact-title">Contact Information</h2>
+          <div class="contact-info">
+            <div class="contact-item" *ngIf="doctor.email">
+              <mat-icon>email</mat-icon>
+              <span>{{ doctor.email }}</span>
+            </div>
+            <div class="contact-item" *ngIf="doctor.phoneNumber">
+              <mat-icon>phone</mat-icon>
+              <span>{{ doctor.phoneNumber }}</span>
+            </div>
+            <div class="contact-item" *ngIf="doctor.department">
+              <mat-icon>location_on</mat-icon>
+              <span>{{ doctor.department }} Department</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-public-footer></app-public-footer>

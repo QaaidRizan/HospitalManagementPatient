@@ -1,0 +1,26 @@
+<div class="appointments-container">
+  <div class="appointments-header">
+    <button mat-icon-button (click)="goBack()" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Book Appointment</h1>
+  </div>
+
+  <div class="appointments-content">
+    <div class="placeholder-content">
+      <mat-icon class="placeholder-icon">calendar_today</mat-icon>
+      <h2>Appointment Booking</h2>
+      <p>This feature is coming soon! You'll be able to book appointments with doctors directly from here.</p>
+      
+      <div class="placeholder-actions">
+        <button mat-raised-button 
+                color="primary" 
+                (click)="goToDashboard()"
+                class="dashboard-btn">
+          Back to Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

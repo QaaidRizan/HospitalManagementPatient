@@ -1,0 +1,75 @@
+<div class="doctor-card" (click)="viewDoctorProfile()">
+  <!-- Doctor Header with Image and Status -->
+  <div class="doctor-header">
+    <img 
+      [src]="doctor.profilePicturePath ? environment.apiBaseUrl + '/' + doctor.profilePicturePath : 'assets/images/default-avatar.webp'" 
+      alt="Doctor Profile" 
+      class="doctor-image"
+      (error)="handleDoctorImageError($event)">
+    
+    <!-- Online Status Badge -->
+    <div class="status-badge" [class.online]="isDoctorAvailableToday()">
+      <span class="status-dot"></span>
+      <span class="status-text">
+        {{ isDoctorAvailableToday() ? 'Available' : 'Unavailable' }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Doctor Info -->
+  <div class="doctor-info">
+    <div class="doctor-name-section">
+      <h3 class="doctor-title">{{ doctor.title || 'Dr.' }} {{ doctor.firstName }} {{ doctor.lastName }}</h3>
+    </div>
+    
+    <!-- Doctor Details -->
+    <div class="doctor-details">
+      <div class="detail-item" *ngIf="doctor.department">
+        <mat-icon class="detail-icon">business</mat-icon>
+        <span>{{ doctor.department }}</span>
+      </div>
+
+      <div class="detail-item" *ngIf="doctor.specialization">
+        <mat-icon class="detail-icon">medical_services</mat-icon>
+        <span>{{ doctor.specialization }}</span>
+      </div>
+
+   
+    
+    <!-- Available Slots -->
+    <div class="available-slots" *ngIf="doctor.availableSlots && doctor.availableSlots.length > 0">
+      <span class="slots-label">Available Today:</span>
+      <div class="slots-list">
+        <span class="slot" *ngFor="let slot of doctor.availableSlots.slice(0, 3)">
+          {{ slot }}
+        </span>
+        <span class="more-slots" *ngIf="doctor.availableSlots.length > 3">
+          +{{ doctor.availableSlots.length - 3 }} more
+        </span>
+      </div>
+    </div>
+
+     <!-- Availability Section -->
+  <div *ngIf="todaySlots.length > 0">
+    <h4>Available Today</h4>
+    <ul class="available-slots-list">
+      <li class="available-slot-item" *ngFor="let slot of todaySlots">
+        {{ slot.startTime }} - {{ slot.endTime }}
+      </li>
+    </ul>
+  </div>
+  <div *ngIf="todaySlots.length === 0">
+    <h4>Unavailable Today</h4><span class="not-available-today">Not available today</span>
+  </div>
+</div>
+    
+    <!-- Actions -->
+    <div class="doctor-actions">
+      <button mat-stroked-button 
+              class="profile-btn"
+              (click)="viewDoctorProfile(); $event.stopPropagation()">
+        <mat-icon>person</mat-icon>
+        View Profile
+      </button>
+    </div>
+  </div>

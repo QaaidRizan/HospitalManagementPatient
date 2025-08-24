@@ -1,0 +1,170 @@
+<div class="appointment-booking-popup">
+  <!-- Header -->
+  <div class="popup-header">
+    <h2 mat-dialog-title>
+      <mat-icon>event_available</mat-icon>
+      Book Appointment with {{ data.doctorName }}
+    </h2>
+    <button mat-icon-button (click)="closeDialog()" class="close-btn">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="isLoading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading doctor availability...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-container" *ngIf="error">
+    <mat-icon color="warn">error_outline</mat-icon>
+    <p>{{ error }}</p>
+    <button mat-raised-button color="primary" (click)="loadDoctorAvailabilities()">
+      Retry
+    </button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="popup-content" *ngIf="!isLoading && !error">
+    <!-- Doctor Info -->
+    <div class="doctor-info">
+      <h3>{{ data.doctorName }}</h3>
+      <p class="specialization">{{ data.specialization }}</p>
+    </div>
+
+    <!-- Consultation Type Selection -->
+    <div class="consultation-type-section">
+      <h3>Select Consultation Type</h3>
+      <div class="consultation-type-buttons">
+        <button 
+          mat-stroked-button 
+          [class.selected]="consultationType === 'Virtual'"
+          (click)="consultationType = 'Virtual'"
+          class="consultation-type-btn"
+        >
+          <mat-icon>video_call</mat-icon>
+          Virtual Consultation
+        </button>
+        <button 
+          mat-stroked-button 
+          [class.selected]="consultationType === 'Onsite'"
+          (click)="consultationType = 'Onsite'"
+          class="consultation-type-btn"
+        >
+          <mat-icon>location_on</mat-icon>
+          Onsite Visit
+        </button>
+      </div>
+    </div>
+
+    <!-- Calendar Section -->
+    <div class="calendar-section">
+      <h3>Select Available Date</h3>
+      
+      <!-- Month Navigation -->
+      <div class="month-navigation">
+        <button mat-icon-button (click)="previousMonth()">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <h4>{{ getCurrentMonthDisplay() }}</h4>
+        <button mat-icon-button (click)="nextMonth()">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+
+      <!-- Calendar Grid -->
+      <div class="calendar-grid">
+        <!-- Day Headers -->
+        <div class="day-header" *ngFor="let day of ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']">
+          {{ day }}
+        </div>
+
+        <!-- Calendar Days -->
+        <div 
+          class="calendar-day" 
+          *ngFor="let date of getCalendarDays()"
+          [class.available]="isDateAvailable(date)"
+          [class.today]="isToday(date)"
+          [class.selected]="isSelectedDate(date)"
+          [class.other-month]="date.getMonth() !== currentMonth"
+          [class.past-date]="isDateInPast(date)"
+          (click)="isDateAvailable(date) ? onDateSelected(date) : null">
+          <span class="day-number">{{ getDayNumber(date) }}</span>
+          <div class="availability-indicator" *ngIf="isDateAvailable(date)"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Time Slots Section -->
+    <div class="time-slots-section" *ngIf="selectedDate">
+      <h3>Time Slots for {{ selectedDate | date:'EEEE, MMMM d, y' }}</h3>
+
+      <!-- Loading appointments state -->
+      <div class="slots-loading" *ngIf="isLoadingAppointments">
+        <mat-spinner diameter="30"></mat-spinner>
+        <p>Loading appointments...</p>
+      </div>
+
+      <!-- Appointment loading error -->
+      <div class="error-container small" *ngIf="appointmentsError && !isLoadingAppointments">
+        <mat-icon color="warn">error_outline</mat-icon>
+        <p>{{ appointmentsError }}</p>
+        <button mat-button color="primary" (click)="loadDoctorAppointments()">
+          Retry
+        </button>
+      </div>
+
+      <!-- Slots grid -->
+      <div class="time-slots-container" *ngIf="!isLoadingAppointments && availableTimeSlots.length > 0">
+        <button
+          mat-stroked-button
+          *ngFor="let slot of availableTimeSlots"
+          [disabled]="!slot.available"
+          [class.selected]="selectedTimeSlot === slot.slotId && slot.available"
+          [class.past]="!slot.available"
+          (click)="slot.available ? selectTimeSlot(slot.slotId) : null"
+          class="time-slot-btn"
+        >
+          {{ slot.time }}
+        </button>
+      </div>
+
+      <!-- No slots -->
+      <div class="no-slots-message" *ngIf="!isLoadingAppointments && availableTimeSlots.length === 0">
+        <mat-icon>schedule</mat-icon>
+        <p>No available time slots for the selected date.</p>
+      </div>
+    </div>
+
+    <!-- No Time Slots Message -->
+    <div class="no-slots-message" *ngIf="selectedDate && availableTimeSlots.length === 0">
+      <mat-icon>schedule</mat-icon>
+      <p>No available time slots for the selected date.</p>
+    </div>
+
+    <!-- Error Message for Missing Selection -->
+    <div class="error-message" *ngIf="confirmError">
+      <mat-icon color="warn">error_outline</mat-icon>
+      <p>{{ confirmError }}</p>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="popup-actions" mat-dialog-actions>
+    <button mat-button (click)="closeDialog()">Cancel</button>
+    <button 
+      mat-raised-button 
+      color="primary" 
+      [disabled]="!consultationType || !selectedDate || !selectedTimeSlot || isLoading || !patient"
+      (click)="confirmBooking()"
+      class="confirm-btn"
+    >
+      <mat-spinner *ngIf="isLoading" diameter="20" mode="indeterminate"></mat-spinner>
+      <span *ngIf="!isLoading">
+        <mat-icon>check</mat-icon>
+        Confirm Booking
+      </span>
+    </button>
+  </div>
+</div>

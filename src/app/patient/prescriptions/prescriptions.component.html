@@ -1,0 +1,26 @@
+<div class="prescriptions-container">
+  <div class="prescriptions-header">
+    <button mat-icon-button (click)="goBack()" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Prescriptions</h1>
+  </div>
+
+  <div class="prescriptions-content">
+    <div class="placeholder-content">
+      <mat-icon class="placeholder-icon">receipt</mat-icon>
+      <h2>Prescriptions</h2>
+      <p>View your current and past prescriptions, dosage instructions, and refill requests. This feature is coming soon!</p>
+      
+      <div class="placeholder-actions">
+        <button mat-raised-button 
+                color="primary" 
+                (click)="goToDashboard()"
+                class="dashboard-btn">
+          Back to Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

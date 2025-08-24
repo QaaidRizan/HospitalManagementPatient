@@ -1,0 +1,502 @@
+.appointment-booking-popup {
+  max-width: 600px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* Header Styles */
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 24px 16px 24px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.popup-header h2 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #1976d2;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.popup-header mat-icon {
+  color: #1976d2;
+}
+
+.close-btn {
+  color: #666;
+}
+
+.close-btn:hover {
+  color: #1976d2;
+  background-color: rgba(25, 118, 210, 0.1);
+}
+
+/* Loading and Error States */
+.loading-container, .error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.loading-container p, .error-container p {
+  margin: 16px 0 0 0;
+  color: #666;
+}
+
+.error-container mat-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.error-container button {
+  margin-top: 16px;
+}
+
+/* Main Content */
+.popup-content {
+  padding: 24px;
+}
+
+.doctor-info {
+  text-align: center;
+  margin-bottom: 32px;
+  padding: 20px;
+  background: rgba(25, 118, 210, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(25, 118, 210, 0.1);
+}
+
+.doctor-info h3 {
+  margin: 0 0 8px 0;
+  color: #1976d2;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.doctor-info .specialization {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+/* Consultation Type Section */
+.consultation-type-section {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.consultation-type-section h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.consultation-type-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.consultation-type-btn {
+  min-width: 160px;
+  height: 56px;
+  font-size: 14px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid #e0e0e0;
+}
+
+.consultation-type-btn mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.consultation-type-btn:hover {
+  border-color: #1976d2;
+  background-color: rgba(25, 118, 210, 0.05);
+}
+
+.consultation-type-btn.selected {
+  background-color: #1976d2;
+  color: white;
+  border-color: #1976d2;
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+}
+
+.consultation-type-btn.selected:hover {
+  background-color: #1565c0;
+  border-color: #1565c0;
+}
+
+/* Error Message */
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background-color: rgba(244, 67, 54, 0.1);
+  border: 1px solid rgba(244, 67, 54, 0.3);
+  border-radius: 8px;
+  margin-bottom: 24px;
+  color: #d32f2f;
+}
+
+.error-message mat-icon {
+  color: #d32f2f;
+  flex-shrink: 0;
+}
+
+.error-message p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Calendar Section */
+.calendar-section {
+  margin-bottom: 32px;
+}
+
+.calendar-section h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.month-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.month-navigation h4 {
+  margin: 0;
+  color: #333;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.month-navigation button {
+  color: #1976d2;
+}
+
+.month-navigation button:hover {
+  background-color: rgba(25, 118, 210, 0.1);
+}
+
+/* Calendar Grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.day-header {
+  text-align: center;
+  padding: 12px 8px;
+  font-weight: 600;
+  color: #666;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calendar-day {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.calendar-day:hover:not(.other-month) {
+  background-color: rgba(25, 118, 210, 0.1);
+}
+
+.calendar-day.available {
+  background-color: rgba(76, 175, 80, 0.1);
+  border-color: rgba(76, 175, 80, 0.3);
+}
+
+.calendar-day.available:hover {
+  background-color: rgba(76, 175, 80, 0.2);
+  border-color: rgba(76, 175, 80, 0.5);
+}
+
+.calendar-day.today {
+  background-color: rgba(25, 118, 210, 0.1);
+  border-color: rgba(25, 118, 210, 0.3);
+}
+
+.calendar-day.selected {
+  background-color: #1976d2;
+  border-color: #1976d2;
+  color: white;
+}
+
+.calendar-day.other-month {
+  color: #ccc;
+  cursor: default;
+}
+
+.calendar-day.other-month:hover {
+  background-color: transparent;
+}
+
+.calendar-day.past-date {
+  color: #ccc;
+  cursor: not-allowed;
+  background-color: #f5f5f5;
+}
+
+.calendar-day.past-date:hover {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.calendar-day.past-date .availability-indicator {
+  display: none;
+}
+
+.day-number {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.availability-indicator {
+  position: absolute;
+  bottom: 4px;
+  width: 6px;
+  height: 6px;
+  background-color: #4CAF50;
+  border-radius: 50%;
+}
+
+.calendar-day.selected .availability-indicator {
+  background-color: white;
+}
+
+/* Time Slots Section */
+.time-slots-section {
+  margin-bottom: 24px;
+}
+
+.time-slots-section h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.time-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 12px;
+}
+
+.time-slot-btn {
+  height: 40px;
+  font-size: 14px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.time-slot-btn:hover {
+  background-color: rgba(25, 118, 210, 0.1);
+  border-color: #1976d2;
+}
+
+.time-slot-btn.selected {
+  background-color: #1976d2 !important;
+  color: #fff !important;
+  border-color: #1976d2 !important;
+  box-shadow: 0 0 8px rgba(25, 118, 210, 0.2);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+/* Availability coloring */
+.time-slot-btn.available {
+  background-color: #e8f5e9; /* green-ish */
+  border-color: #4caf50;
+  color: #2e7d32;
+}
+
+.time-slot-btn.booked,
+.time-slot-btn:disabled {
+  background-color: #ffebee; /* red-ish */
+  border-color: #f44336;
+  color: #c62828;
+  cursor: not-allowed;
+}
+
+.time-slot-btn.past {
+  background-color: #eeeeee !important;
+  color: #888 !important;
+  border-color: #ccc !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.slots-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #666;
+  padding: 8px 0 16px 0;
+}
+
+.error-container.small {
+  padding: 16px;
+}
+
+/* No Slots Message */
+.no-slots-message {
+  text-align: center;
+  padding: 32px 24px;
+  color: #666;
+}
+
+.no-slots-message mat-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  color: #ccc;
+}
+
+.no-slots-message p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Action Buttons */
+.popup-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 16px 24px 24px 24px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.confirm-btn {
+  background-color: #1976d2;
+  color: white;
+}
+
+.confirm-btn:hover:not(:disabled) {
+  background-color: #1565c0;
+}
+
+.confirm-btn:disabled {
+  background-color: #ccc;
+  color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .appointment-booking-popup {
+    max-width: 95vw;
+    max-height: 90vh;
+  }
+  
+  .popup-header, .popup-content, .popup-actions {
+    padding: 20px;
+  }
+  
+  .consultation-type-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .consultation-type-btn {
+    min-width: 100%;
+    height: 48px;
+  }
+  
+  .calendar-grid {
+    gap: 6px;
+  }
+  
+  .calendar-day {
+    min-height: 40px;
+  }
+  
+  .day-number {
+    font-size: 12px;
+  }
+  
+  .time-slots-grid {
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 8px;
+  }
+  
+  .time-slot-btn {
+    height: 36px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .popup-header, .popup-content, .popup-actions {
+    padding: 16px;
+  }
+  
+  .consultation-type-btn {
+    height: 44px;
+    font-size: 13px;
+  }
+  
+  .consultation-type-btn mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+  
+  .calendar-grid {
+    gap: 4px;
+  }
+  
+  .calendar-day {
+    min-height: 36px;
+  }
+  
+  .day-number {
+    font-size: 11px;
+  }
+  
+  .time-slots-grid {
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 6px;
+  }
+  
+  .time-slot-btn {
+    height: 32px;
+    font-size: 11px;
+  }
+}

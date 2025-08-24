@@ -1,0 +1,475 @@
+:host {
+  display: block;
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+.dashboard-container {
+  min-height: 100vh;
+  background: #ffffff;
+  padding: 0;
+}
+
+/* Header Styles */
+.dashboard-header {
+  background: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-left .logo {
+  color: #2196f3;
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.welcome-text {
+  color: #666;
+  margin: 0.25rem 0 0 0;
+  font-size: 0.9rem;
+}
+
+/* Profile Section */
+.profile-section {
+  position: relative;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.profile-info:hover {
+  background: #f5f5f5;
+  border-color: #e0e0e0;
+}
+
+.profile-image {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #2196f3;
+}
+
+.username {
+  font-weight: 600;
+  color: #000000;
+}
+
+/* Profile Dropdown */
+.profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  min-width: 250px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.dropdown-item:hover {
+  background: #f8f9fa;
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item mat-icon {
+  color: #000000;
+  font-size: 1.2rem;
+}
+
+.dropdown-item span {
+  color: #000000;
+  font-weight: 500;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #e0e0e0;
+  margin: 0.5rem 0;
+}
+
+.dropdown-item.logout {
+  color: #f44336;
+}
+
+.dropdown-item.logout mat-icon,
+.dropdown-item.logout span {
+  color: #f44336;
+}
+
+/* Search Section */
+.search-section {
+  padding: 2rem 0; /* Remove left and right padding */
+  background: transparent;
+  margin: 1rem 0;  /* Remove left and right margin */
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  background-image: url('carousel1.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 500px;
+}
+
+.search-container {
+  max-width: 1200px;
+  margin: 140px auto 0 auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: transparent;
+}
+
+.search-form {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch; /* Make all children equal height */
+  gap: 1.5rem;
+  border-radius: 18px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+  padding: 1.5rem 2rem;
+  width: 100%;
+  max-width: 1400px;
+  background: transparent;
+}
+
+.search-fields-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.5rem;
+  background: transparent; /* Change from white to transparent */
+  border-radius: 18px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+  padding: 1.5rem 0.5rem;
+  width: 100%;
+  max-width: 1400px;
+  justify-content: center;
+}
+
+.search-input-group {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: 2 1 500px; /* Increase min width from 350px to 500px */
+  min-width: 400px;  /* Increase min-width */
+  background: transparent;
+  border-radius: 12px;
+  box-shadow: none;
+   margin-top: -27px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  z-index: 1;
+  font-size: 1.5rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 1rem 1rem 1rem 3rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: #fff; /* Change input field background to white */
+  transition: border-color 0.3s ease;
+  height: 56px;
+  box-sizing: border-box;
+  min-width: 400px;  /* Increase min-width */
+  max-width: 600px;  /* Optional: set a max width */
+}
+
+.filters-group {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  flex: 3 1 600px;
+  align-items: center;
+  background: transparent;
+}
+
+.filter-field {
+  min-width: 220px;
+  background: transparent; /* keep container transparent to avoid extra white area */
+  margin-top: 0; /* keep aligned horizontally */
+  flex: 1 1 240px;
+}
+
+/* Ensure Material dropdowns align vertically with the search input */
+.filter-field .mat-mdc-text-field-wrapper {
+  height: 56px;               /* match search input height */
+  display: flex;
+  align-items: center;
+  background: #fff;           /* white only inside the control */
+  border: 2px solid #000000;  /* single border to match input */
+  border-radius: 12px;        /* same radius as input */
+  box-shadow: none;           /* remove elevation */
+}
+
+.filter-field .mat-mdc-form-field-infix {
+  padding-top: 0;             /* remove extra vertical padding */
+  padding-bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Avoid extra subscript space affecting vertical alignment */
+.filter-field .mat-mdc-form-field-subscript-wrapper,
+.filter-field .mat-mdc-form-field-bottom-align {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: none !important;
+}
+
+/* Hide Material's notched outline to prevent double border */
+.filter-field .mat-mdc-form-field-outline,
+.filter-field .mat-mdc-form-field-outline-start,
+.filter-field .mat-mdc-form-field-outline-end,
+.filter-field .mat-mdc-form-field-outline-gap,
+.filter-field .mdc-notched-outline,
+.filter-field .mdc-notched-outline__leading,
+.filter-field .mdc-notched-outline__notch,
+.filter-field .mdc-notched-outline__trailing {
+  border: 0 !important;
+}
+
+/* Doctors Section */
+.doctors-section {
+  padding: 0 2rem 0; /* remove bottom padding to sit flush with footer */
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.section-header h2 {
+  color: #333;
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.results-count {
+  color: #666;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Doctors Container */
+.doctors-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Grid View */
+.doctors-container.grid-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 2rem;
+}
+
+/* No Results */
+.no-results {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #666;
+  background: white;
+  border-radius: 16px;
+  margin: 2rem auto;
+  max-width: 500px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.no-results-icon {
+  font-size: 4rem;
+  color: #ddd;
+  margin-bottom: 1rem;
+}
+
+.no-results h3 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.no-results p {
+  margin: 0 0 1.5rem 0;
+  color: #999;
+  font-size: 1rem;
+}
+
+.no-results button {
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Align search and clear buttons with filter fields */
+.search-fields-row button {
+  height: 56px;
+  margin-top: 0;
+  margin-bottom: 0;
+  align-self: center;
+  min-width: 140px;
+  font-weight: 600;
+  border-radius: 12px;
+  box-shadow: none;
+  /* Optional: add spacing between buttons */
+  margin-right: 0.5rem;
+}
+
+.search-fields-row button:last-child {
+  margin-right: 0;
+}
+
+.buttons-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: -25px; 
+} 
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .doctors-container.grid-view {
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .search-fields-row,
+  .filters-group {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    align-items: stretch;
+  }
+  .search-input-group,
+  .filter-field {
+    min-width: 100%;
+    width: 100%;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 0.75rem 0.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  .search-section {
+    margin: 0.5rem;
+    padding: 1rem;
+  }
+  .doctors-section {
+    padding: 0 0.5rem 0;
+  }
+  .doctors-container.grid-view {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .profile-section {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+  .profile-info {
+    width: 100%;
+    justify-content: center;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.9rem;
+  }
+  .profile-image {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    padding: 0.75rem;
+  }
+  .search-section {
+    margin: 0.5rem;
+    padding: 1rem;
+  }
+  .doctors-section {
+    padding: 0 0.5rem 0;
+  }
+  .doctors-container.grid-view {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .section-header h2 {
+    font-size: 1rem;
+  }
+  .search-fields-row {
+    padding: 0.5rem;
+    gap: 0.5rem;
+  }
+  .search-input {
+    font-size: 0.95rem;
+    padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+  }
+}
+

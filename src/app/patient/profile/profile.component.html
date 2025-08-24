@@ -1,0 +1,143 @@
+<app-public-header [username]="username" [profileImageUrl]="profileImageUrl"></app-public-header>
+<div class="profile-container">
+  <div class="page-header">
+    <h1>My Profile</h1>
+    <p>Manage your personal information</p>
+  </div>
+
+  <div class="profile-content" *ngIf="!isLoading">
+    <div class="profile-image-section">
+      <div class="profile-image-container">
+        <img [src]="profileImageUrl" (error)="handleImageError()" alt="Profile Picture">
+        <div class="image-overlay">
+          <label for="profile-upload" class="upload-icon">
+            <mat-icon>photo_camera</mat-icon>
+          </label>
+          <input 
+            id="profile-upload" 
+            type="file" 
+            accept="image/*" 
+            (change)="onFileSelected($event)" 
+            style="display: none;">
+        </div>
+      </div>
+      <p class="upload-text">Click to change profile picture</p>
+    </div>
+
+    <form [formGroup]="profileForm" (ngSubmit)="submit()" class="profile-form">
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="firstName">
+          <mat-error *ngIf="profileForm.get('firstName')?.hasError('required')">
+            First name is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="lastName">
+          <mat-error *ngIf="profileForm.get('lastName')?.hasError('required')">
+            Last name is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <!-- Email field removed -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Phone Number</mat-label>
+          <input matInput formControlName="phoneNumber">
+          <mat-error *ngIf="profileForm.get('phoneNumber')?.hasError('required')">
+            Phone number is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>National ID</mat-label>
+          <input matInput formControlName="nationalID">
+          <mat-error *ngIf="profileForm.get('nationalID')?.hasError('required')">
+            National ID is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Gender</mat-label>
+          <mat-select formControlName="gender">
+            <mat-option value="Male">Male</mat-option>
+            <mat-option value="Female">Female</mat-option>
+            <mat-option value="Other">Other</mat-option>
+          </mat-select>
+          <mat-error *ngIf="profileForm.get('gender')?.hasError('required')">
+            Gender is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Date of Birth</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="dateOfBirth">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="profileForm.get('dateOfBirth')?.hasError('required')">
+            Date of birth is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Blood Group</mat-label>
+          <mat-select formControlName="bloodGroup">
+            <mat-option value="A+">A+</mat-option>
+            <mat-option value="A-">A-</mat-option>
+            <mat-option value="B+">B+</mat-option>
+            <mat-option value="B-">B-</mat-option>
+            <mat-option value="AB+">AB+</mat-option>
+            <mat-option value="AB-">AB-</mat-option>
+            <mat-option value="O+">O+</mat-option>
+            <mat-option value="O-">O-</mat-option>
+          </mat-select>
+          <mat-error *ngIf="profileForm.get('bloodGroup')?.hasError('required')">
+            Blood group is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Address</mat-label>
+        <textarea matInput formControlName="address" rows="3"></textarea>
+        <mat-error *ngIf="profileForm.get('address')?.hasError('required')">
+          Address is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Emergency Contact</mat-label>
+        <input matInput formControlName="emergencyContact">
+        <mat-error *ngIf="profileForm.get('emergencyContact')?.hasError('required')">
+          Emergency contact is required
+        </mat-error>
+      </mat-form-field>
+
+      <div class="form-actions">
+        <button 
+          mat-raised-button 
+          color="primary" 
+          type="submit" 
+          [disabled]="profileForm.invalid || isSubmitting">
+          <mat-spinner diameter="20" *ngIf="isSubmitting"></mat-spinner>
+          <span *ngIf="!isSubmitting">Save Changes</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="loading-container" *ngIf="isLoading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading your profile information...</p>
+  </div>
+</div>
+<app-public-footer></app-public-footer>
+

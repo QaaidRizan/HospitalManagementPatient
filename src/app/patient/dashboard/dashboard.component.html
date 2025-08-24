@@ -1,0 +1,92 @@
+<div class="dashboard-container">
+  <app-public-header [username]="username" [profileImageUrl]="profileImageUrl"></app-public-header>
+
+  <!-- Search and Filters Section -->
+  <section class="search-section">
+    <div class="search-container">
+      <form [formGroup]="searchForm">
+        <div class="search-fields-row">
+          <div class="search-input-group">
+            <mat-icon class="search-icon">search</mat-icon>
+            <input matInput 
+                   formControlName="searchTerm"
+                   placeholder="Search doctors by name or specialization..."
+                   class="search-input">
+          </div>
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Specialization</mat-label>
+            <mat-select formControlName="specialization">
+              <mat-option value="">All Specializations</mat-option>
+              <mat-option *ngFor="let spec of specializations" [value]="spec">
+                {{spec}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Department</mat-label>
+            <mat-select formControlName="department">
+              <mat-option value="">All Departments</mat-option>
+              <mat-option *ngFor="let dept of departments" [value]="dept">
+                {{dept}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <!-- Search and Clear buttons -->
+        <div class="buttons-group"> 
+           <div>
+            <button mat-raised-button color="primary" type="button" (click)="filterDoctors()">
+            Search
+          </button>
+        </div>
+          <div>
+            <button mat-stroked-button color="warn" type="button" (click)="clearFilters()">
+              Clear Filters
+            </button>
+          </div>
+        </div>
+
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Doctors Section -->
+  <section class="doctors-section">
+    <div class="section-header">
+      <h2>Available Doctors</h2>
+      <p class="results-count">{{filteredDoctors.length}} doctors found</p>
+    </div>
+    
+    <!-- Doctors Grid -->
+    <div class="doctors-container grid-view">
+      <!-- Available doctors first -->
+      <app-available-doctor 
+        *ngFor="let doctor of availableDoctors; trackBy: trackByDoctorId" 
+        [doctor]="doctor"
+        (bookAppointmentEvent)="bookAppointment($event)"
+        (viewProfileEvent)="viewDoctorProfile($event)">
+      </app-available-doctor>
+
+      <!-- Unavailable doctors below -->
+      <app-available-doctor 
+        *ngFor="let doctor of unavailableDoctors" 
+        [doctor]="doctor"
+        (bookAppointmentEvent)="bookAppointment($event)"
+        (viewProfileEvent)="viewDoctorProfile($event)">
+      </app-available-doctor>
+    </div>
+    
+    <!-- No Results Message -->
+    <div class="no-results" *ngIf="filteredDoctors.length === 0">
+      <mat-icon class="no-results-icon">search_off</mat-icon>
+      <h3>No doctors found</h3>
+      <p>Try adjusting your search criteria or filters</p>
+      <button mat-raised-button color="primary" (click)="clearFilters()">
+        Clear Filters
+      </button>
+    </div>
+  </section>
+
+  <app-public-footer></app-public-footer>
+</div>
+
