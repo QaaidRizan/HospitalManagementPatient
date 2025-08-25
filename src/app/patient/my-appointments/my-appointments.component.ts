@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { forkJoin, of } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
+import { marked } from 'marked';
 
 @Component({
   selector: 'app-my-appointments',
@@ -17,6 +18,10 @@ export class MyAppointmentsComponent implements OnInit {
   appointments: AppointmentWithDoctor[] = [];
   isCancelling: Record<string, boolean> = {};
   rowErrors: Record<string, string | null> = {};
+  showNotePopup = false;
+  notePopupContent: string = '';
+  notePopupContentHtml: string = '';
+
 
   constructor(private router: Router, private http: HttpClient) { }
 
@@ -33,7 +38,20 @@ export class MyAppointmentsComponent implements OnInit {
     this.router.navigate(['/dashboard']);
   }
 
-  
+  openNotePopup(note: string | null) {
+    const result = marked(note || '');
+    if (typeof result === 'string') {
+      this.notePopupContentHtml = result;
+    } else if (result instanceof Promise) {
+      result.then(html => this.notePopupContentHtml = html);
+    }
+    this.showNotePopup = true;
+  }
+
+  closeNotePopup() {
+    this.showNotePopup = false;
+    this.notePopupContent = '';
+  }
 
   // Load whole flow: patient -> appointments -> doctors
   private loadData(): void {

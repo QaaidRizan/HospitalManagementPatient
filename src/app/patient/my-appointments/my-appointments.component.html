@@ -55,24 +55,48 @@
         <div>{{ row.appointment.startTime?.substring(0,5) }}</div>
         <div>{{ row.appointment.endTime?.substring(0,5) }}</div>
         <div>
-          <span class="status-chip" [ngClass]="row.appointment.status.toLowerCase()">
+          <span class="status-chip"
+                [ngClass]="{
+                  'scheduled': row.appointment.status === 'Scheduled',
+                  'Accepted': row.appointment.status === 'Accepted',
+                  'completed': row.appointment.status === 'Completed',
+                  'cancelled': row.appointment.status === 'Cancelled'
+                }">
             {{ row.appointment.status }}
           </span>
         </div>
-        <div>{{ row.appointment.notes || '' }}</div>
+        <div>
+          <span *ngIf="(row.appointment.notes || '').length <= 40">
+            {{ row.appointment.notes || '' }}
+          </span>
+          <span *ngIf="(row.appointment.notes || '').length > 40">
+            {{ row.appointment.notes?.substring(0, 40) }}...
+            <a class="read-more-link" (click)="openNotePopup(row.appointment.notes ?? null)">Read more</a>
+          </span>
+        </div>
         <div class="actions-cell">
           <!-- Only show Cancel button if status is NOT Cancelled or Completed -->
           <button
             mat-button
             color="warn"
             (click)="onCancel(row)"
-            *ngIf="row.appointment.status !== 'Cancelled' && row.appointment.status !== 'Completed'"
+            *ngIf="row.appointment.status !== 'Cancelled' && row.appointment.status !== 'Completed' && row.appointment.status !== 'Accepted'"
             [disabled]="isCancelling[row.appointment.appointmentId]">
             Cancel
           </button>
           <div class="row-error" *ngIf="rowErrors[row.appointment.appointmentId]">{{ rowErrors[row.appointment.appointmentId] }}</div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Note Popup -->
+  <div class="note-popup-backdrop" *ngIf="showNotePopup" (click)="closeNotePopup()"></div>
+  <div class="note-popup" *ngIf="showNotePopup">
+    <div class="note-popup-content">
+      <h3>Appointment Notes</h3>
+      <div class="doctor-note" [innerHTML]="notePopupContentHtml"></div>
+      <button mat-stroked-button color="primary" (click)="closeNotePopup()">Close</button>
     </div>
   </div>
 </div>

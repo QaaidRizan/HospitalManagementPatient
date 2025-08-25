@@ -4,10 +4,15 @@
   min-height: 100vh;
 }
 
+html, body, :host {
+  scroll-behavior: smooth;
+}
+
 .dashboard-container {
   min-height: 100vh;
   background: #ffffff;
   padding: 0;
+  scroll-behavior: smooth;
 }
 
 /* Header Styles */

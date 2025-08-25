@@ -104,6 +104,11 @@
 }
 
 .status-chip.scheduled { background: #e3f2fd; color: #1976d2; }
+.status-chip.Accepted{
+  background: #fffbe6;
+  color: #d2b919;
+  border: 1px solid #d2b919;
+}
 .status-chip.completed { background: #e8f5e9; color: #2e7d32; }
 .status-chip.cancelled { background: #ffebee; color: #c62828; }
 
@@ -128,6 +133,64 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+/* Read More Link */
+.read-more-link {
+  color: #1976d2;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-left: 4px;
+  font-size: 0.95em;
+}
+
+/* Note Popup Styles */
+.note-popup-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(44,62,80,0.18);
+  z-index: 1001;
+}
+
+.note-popup {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(44,62,80,0.18);
+  z-index: 1002;
+  min-width: 320px;
+  max-width: 90vw;
+  padding: 32px 24px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.note-popup-content h3 {
+  margin-top: 0;
+  color: #1976d2;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.note-popup-content p {
+  margin: 16px 0 24px 0;
+  color: #333;
+  font-size: 1rem;
+  word-break: break-word;
+  max-height: 300px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.doctor-note {
+  white-space: pre-line;
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 16px;
+  line-height: 1.7;
 }
 
 /* Responsive Design */
